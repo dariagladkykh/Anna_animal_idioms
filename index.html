@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anna · Animal idioms</title>
+<style>
+
+
+:root{--acc:#1f4fa0;--soft:#e8eef9;--line:#dbe2ee;--ink:#1b2230;--mut:#5f6a7d;--ok:#23704a;--oksoft:#e3f3ea;--no:#b93a2a;--nosoft:#fce8e4;--gold:#8f6100;--goldsoft:#fff3d6}
+*{box-sizing:border-box}
+body{margin:0;background:#f3f6fb;color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,sans-serif;padding:0 14px 70px}
+.snow{height:16px;background:radial-gradient(circle,#c8d4ea 2px,transparent 3px) 0 0/24px 16px repeat-x;margin:0 -14px 12px}
+.w{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+h1{font-size:clamp(28px,6vw,40px);margin:6px 0 0;color:var(--acc);line-height:1.1}
+h2{font-size:22px;margin:0;color:var(--acc)}
+.sub{color:var(--mut);margin:4px 0 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px}
+.ins{color:var(--mut);font-size:15.5px;margin:0}
+.num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;font-weight:700;font-size:15px;margin-right:8px;vertical-align:middle}
+button{font:inherit;cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.fc{border:2px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;display:flex;flex-direction:column;gap:6px;cursor:pointer}
+.fc .t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.fc b{color:var(--acc);font-size:19px}
+.fc .ex{font-style:italic;color:#38404d;font-size:15.5px}
+.fc .def{display:none;background:var(--soft);border-radius:8px;padding:6px 9px;font-size:15px}
+.fc.on .def{display:block}
+.fc .ua{display:none;color:#173d7d;font-size:15px}
+.fc.uaon .ua{display:block}
+.mini{border:1.5px solid var(--acc);background:#fff;color:var(--acc);border-radius:7px;padding:2px 9px;font-size:13px;font-weight:600}
+.game{background:var(--soft);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center}
+.big{font-size:22px;font-weight:600;max-width:640px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.opts button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 15px;font-size:17px}
+.opts button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.opts button.no{background:var(--nosoft);border-color:var(--no);color:var(--no)}
+.score{font-weight:700;color:var(--ok)}
+.start{background:var(--acc);color:#fff;border:0;border-radius:10px;padding:8px 18px;font-weight:700}
+.bar{height:8px;width:100%;background:#fff;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pairs div{display:flex;flex-direction:column;gap:8px}
+.pairs button{border:2px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:16px}
+.pairs button.sel{border-color:var(--acc);background:var(--soft)}
+.pairs button.done{background:var(--oksoft);border-color:var(--ok);color:var(--ok)}
+.pairs button.flash{background:var(--nosoft);border-color:var(--no)}
+.story{line-height:2.2;font-size:17px}
+select{font:inherit;font-size:15.5px;padding:2px 4px;border:1.5px solid #b8c4d8;border-radius:7px;background:#fff}
+select.ok{border-color:var(--ok);background:var(--oksoft)}select.no{border-color:var(--no);background:var(--nosoft)}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.text{font-size:18px;line-height:1.75}
+.text p{margin:0 0 12px}
+.text h3{margin:0 0 8px;font-size:21px;color:var(--acc)}
+.u{border-bottom:2px dotted #7c9bd1;cursor:pointer}
+.u.open::after{content:" (" attr(data-ua) ")";color:#173d7d;background:var(--soft);border-radius:5px;padding:0 4px;font-size:.88em}
+.tf{display:flex;flex-direction:column;gap:6px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tf:last-child{border-bottom:0}
+.tf .opts{justify-content:flex-start}
+.tf .opts button{font-size:14.5px;padding:5px 12px}
+.speak{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.speak div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.tbl{overflow-x:auto}
+table.pr{border-collapse:collapse;width:100%;font-size:17px;text-align:center}
+table.pr th,table.pr td{border:1px solid var(--line);padding:7px 8px}
+table.pr th{background:var(--acc);color:#fff;font-size:15px}
+table.pr td:first-child{color:var(--mut)}
+table.pr td b{color:var(--acc)}
+.rule2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:620px){.rule2{grid-template-columns:1fr}}
+.rule2 div{background:var(--soft);border-radius:12px;padding:12px 14px}
+.rule2 h3{margin:0 0 6px;font-size:17px;color:var(--acc)}.rule2 p{margin:3px 0}
+.trap{background:var(--nosoft);border:2px solid #f0b3aa;border-radius:12px;padding:10px 14px}
+.trap p{margin:3px 0}
+.bq{font-weight:600}
+.build{min-height:48px;background:var(--goldsoft);border-radius:10px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.build:empty::before{content:"click the words";color:var(--mut);font-size:14px}
+.tiles{display:flex;flex-wrap:wrap;gap:7px}
+.tile{border:2px solid var(--line);background:#fff;border-radius:8px;padding:4px 11px;font-size:16px}.tile.used{opacity:.25}
+.btn2{border:1.5px solid var(--acc);background:#fff;color:var(--acc);border-radius:10px;padding:6px 14px;font-weight:600}
+.fb{font-size:15.5px}.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.answ{font-size:15px;color:var(--mut);display:none}.answ.on{display:block}
+.idg{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.idc{border:2px solid var(--line);border-radius:14px;background:#fff;overflow:hidden;cursor:pointer;display:flex;flex-direction:column}
+.idc .pic{height:150px;background:var(--soft) center/cover no-repeat;display:flex;align-items:center;justify-content:center;font-size:64px}
+.idc .tx{padding:10px 12px;display:flex;flex-direction:column;gap:4px}
+.idc b{color:var(--acc);font-size:18px}
+.idc .m,.idc .x{display:none;font-size:15px}.idc .x{color:var(--mut);font-style:italic}
+.idc.on{border-color:var(--acc)}.idc.on .m,.idc.on .x{display:block}
+.idc .uab{align-self:flex-start;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:8px;padding:1px 8px;display:none}
+.idc.on .uab{display:inline-block}.idc .uat{display:none;color:#7a4a00;font-size:14.5px}.idc.ua .uat{display:block}
+.pq{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.pq .it{border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff}
+.pq img{width:100%;height:170px;object-fit:cover;display:block}
+.pq .opts{padding:10px;flex-direction:column;align-items:stretch}
+.pq .opts button{text-align:left}
+</style>
+</head>
+<body>
+<div class="snow"></div>
+<div class="w">
+<div><h1>Don't let the cat out of the bag!</h1><p class="sub">Anna · animal idioms</p></div>
+
+<div class="card">
+  <h2><span class="num">1</span>Do you remember? Whose cat is it?</h2>
+  <p class="ins">Words and grammar from our last lesson. Choose the right answer.</p>
+  <div class="game" id="g0"></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">2</span>What is an idiom?</h2>
+  <p class="ins">An idiom is a group of words with a secret meaning. You can't translate it word by word!</p>
+  <div class="speak"><div>"It's raining cats and dogs." Are there cats in the sky? No! It means: it's raining a lot.</div><div>Do you know any idioms in Ukrainian with animals? Tell me one!</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">3</span>Guess the idiom</h2>
+  <p class="ins">Look at the picture. What can it mean? Choose the idiom.</p>
+  <div class="pq" id="pq"></div>
+  <p class="score" id="pq-s"></p>
+</div>
+
+<div class="card">
+  <h2><span class="num">4</span>10 animal idioms</h2>
+  <p class="ins">Read the idiom and guess the meaning. Then click the card to check. Press UA only if you really need it.</p>
+  <div class="idg" id="idg"></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">5</span>Game · Which idiom?</h2>
+  <p class="ins">Read the meaning and choose the idiom.</p>
+  <div class="game" id="g1"></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">6</span>Missing animal</h2>
+  <p class="ins">Which animal is hiding in the idiom?</p>
+  <div class="game" id="g2"></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">7</span>A crazy party</h2>
+  <p class="ins">Choose the right idiom for each gap. Then press Check.</p>
+  <div class="story" id="st"></div>
+  <div class="row"><button class="start" id="chk" type="button">Check</button><span class="score" id="ss"></span></div>
+</div>
+
+<div class="card">
+  <h2><span class="num">8</span>Reading · The secret puppy</h2>
+  <p class="ins">Read the text. Don't know a dotted word? Click it.</p>
+  <div class="text">
+  <h3>The secret puppy</h3>
+  <p>Sofia is fourteen, and for two years she has asked her parents for a dog. Every time, her dad says, "<span class="u" data-ua="не поспішай">Hold your horses</span>. A dog is a big <span class="u" data-ua="відповідальність">responsibility</span>." But last week Sofia found a small puppy near the bus stop. It was wet, hungry and alone. She couldn't leave it there, so she put it in her school bag and took it home.</p>
+  <p>She hid the puppy in her room. Nobody knew about it, except her best friend Lina. Sofia told her, "Please, don't let the cat out of the bag!" Lina promised to keep the secret.</p>
+  <p>The first night was a disaster. The puppy cried, and Sofia's little brother Max heard it. "What is that noise?" he asked. Sofia said it was the TV. But Max was very curious. He opened her door in the morning, and the puppy ran straight to him. Of course, Max ran to the kitchen and let the cat out of the bag: "Mum! Sofia has a dog in her room!"</p>
+  <p>Sofia was scared. She wanted to say that the puppy was Lina's, but she didn't want to lie. So she took the bull by the horns. She told her parents the whole story: the bus stop, the rain, the hungry puppy. Mum looked at Dad. Dad looked at the puppy. The puppy looked at Dad and <span class="u" data-ua="виляв хвостом">wagged its tail</span>.</p>
+  <p>"Well," said Dad, "he can stay. But you will walk him every morning, before school." Sofia was so happy that she cried. Max cried too, but those were crocodile tears: he only wanted a cookie. That evening the whole family pigged out on pizza to celebrate, and the puppy fell asleep on Dad's feet. He was dog tired after his big day.</p>
+  <p>They called him Lucky.</p>
+  </div>
+</div>
+
+<div class="card">
+  <h2><span class="num">9</span>True, False or Not Given?</h2>
+  <p class="ins">TRUE = the text says it. FALSE = the text says the opposite. NOT GIVEN = the text doesn't say it.</p>
+  <div id="tf"></div>
+  <span class="score" id="ts"></span>
+</div>
+
+<div class="card">
+  <h2><span class="num">10</span>Let's talk</h2>
+  <div class="speak">
+    <div>When did you last chicken out? What were you afraid of?</div>
+    <div>When were you dog tired? What did you do that day?</div>
+    <div>Have you ever let the cat out of the bag? What was the secret?</div>
+    <div>What food do you pig out on?</div>
+    <div>Do your cats ever cry crocodile tears to get food?</div>
+    <div>What difficult thing do you want to take the bull by the horns and do this year?</div>
+  </div>
+</div>
+<p class="sub" style="text-align:center">Well done, Anna! A little bird told me it's almost New Year!</p>
+</div>
+<script>
+const sh=a=>a.slice().sort(()=>Math.random()-.5);
+function game(id,items){const g=document.getElementById(id);let i=0,sc=0,order;
+ const run=()=>{order=items.map((x,k)=>k).sort(()=>Math.random()-.5);i=0;sc=0;show();};
+ const show=()=>{if(i>=order.length){g.innerHTML='<div class="big">'+sc+' / '+items.length+'</div><button class="start" type="button">Play again</button>';g.querySelector('button').onclick=run;return;}
+  const it=items[order[i]];g.innerHTML='<div class="bar"><i style="width:'+(i/items.length*100)+'%"></i></div><div class="big">'+it[0]+'</div><div class="opts"></div><div class="score">'+sc+' ✓</div>';
+  const o=g.querySelector('.opts');let tried=false;
+  it[1].slice().sort(()=>Math.random()-.5).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(t===it[2]){b.className='ok';if(!tried)sc++;setTimeout(()=>{i++;show();},550);}else{b.className='no';tried=true;}};o.appendChild(b);});};
+ g.innerHTML='<div class="big">'+items.length+' questions</div><button class="start" type="button">Start</button>';g.querySelector('button').onclick=run;}
+document.addEventListener('click',e=>{const u=e.target.closest('.u');if(u)u.classList.toggle('open');});
+game('g0',[["This is ___ cat. Her name is Murka.",["my","mine"],"my"],["This cat is ___.",["mine","my"],"mine"],["The cat is licking ___ paw.",["its","it's"],"its"],["___ cat is this? It's Tom's.",["Whose","Who's"],"Whose"],["That rabbit isn't mine. It's ___.",["theirs","their"],"theirs"],["an animal doctor",["a vet","a shelter","a stray"],"a vet"],["a place for animals that have no home",["a shelter","a litter box","a vet"],"a shelter"],["to take an animal home from a shelter",["to adopt","to feed","to scratch"],"to adopt"],["an animal with no home",["a stray","a pet owner","fur"],"a stray"],["This toy belongs ___ Barsik.",["to","for","at"],"to"]]);
+const I=[["chicken out", "01", "to decide not to do something because you are too frightened", "I wanted to jump into the cold lake, but I chickened out.", "злякатися і передумати, «здрейфити»"], ["dog tired", "02", "very, very tired", "After the football match I was dog tired.", "смертельно втомлений"], ["take the bull by the horns", "03", "to do something difficult in a brave and determined way", "I was scared of the test, but I took the bull by the horns and started studying.", "взяти бика за роги"], ["crocodile tears", "04", "tears that you cry when you are not really sad or sorry", "My little brother cried crocodile tears to get more sweets.", "крокодилячі сльози"], ["hold your horses", "05", "stop and think carefully before you decide", "Hold your horses! Read the instructions first.", "не поспішай, стривай"], ["a little bird told me", "06", "I heard this from someone, but I won't say who", "A little bird told me it's your birthday today!", "сорока на хвості принесла"], ["let the cat out of the bag", "07", "to tell a secret by mistake", "Don't let the cat out of the bag: the party is a surprise!", "проговоритися, видати секрет"], ["pig out", "08", "to eat a lot, too much", "We pigged out on pizza and ice cream.", "об'їстися, наїстися досхочу"], ["barking up the wrong tree", "09", "to think something wrong, to look in the wrong place", "If you think I took your phone, you're barking up the wrong tree.", "шукати не там, помилятися"], ["curiosity killed the cat", "", "being too curious can get you into trouble", "Stop reading my messages! Curiosity killed the cat.", "цікавій Варварі на базарі ніс відірвали"]];
+const idg=document.getElementById('idg');I.forEach(([w,img,m,x,ua])=>{const c=document.createElement('div');c.className='idc';c.innerHTML='<div class="pic" '+(img?'style="background-image:url(img/'+img+'.jpg)"':'')+'>'+(img?'':'🐈❓')+'</div><div class="tx"><b>'+w+'</b><span class="m">'+m+'</span><span class="x">'+x+'</span><button class="uab" type="button">UA</button><span class="uat">'+ua+'</span></div>';c.querySelector('.uab').onclick=e=>{e.stopPropagation();c.classList.toggle('ua');};c.onclick=()=>c.classList.toggle('on');idg.appendChild(c);});
+const NAMES=I.map(x=>x[0]);const pq=document.getElementById('pq');let pc=0,pd=0;
+sh(I.filter(x=>x[1])).forEach(([w,img])=>{const d=document.createElement('div');d.className='it';d.innerHTML='<img src="img/'+img+'.jpg" alt="idiom picture">';const o=document.createElement('div');o.className='opts';let first=true,done=false;sh([w,...sh(NAMES.filter(n=>n!==w)).slice(0,2)]).forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(done)return;if(t===w){b.className='ok';done=true;pd++;if(first)pc++;if(pd===9)document.getElementById('pq-s').textContent=pc+' / 9 on the first try';}else{b.className='no';first=false;}};o.appendChild(b);});d.appendChild(o);pq.appendChild(d);});
+game('g1',I.map(([w,,m])=>[m,[w,...sh(NAMES.filter(n=>n!==w)).slice(0,2)],w]));
+game('g2',[["Let the ___ out of the bag",["cat","dog","pig"],"cat"],["___ out (= eat too much)",["Pig","Chicken","Cat"],"Pig"],["___ out (= be too scared to do it)",["Chicken","Pig","Dog"],"Chicken"],["___ tired",["Dog","Cat","Horse"],"Dog"],["Take the ___ by the horns",["bull","horse","crocodile"],"bull"],["___ tears",["Crocodile","Pig","Bird"],"Crocodile"],["Hold your ___",["horses","dogs","cats"],"horses"],["A little ___ told me",["bird","dog","cat"],"bird"],["Curiosity killed the ___",["cat","dog","bird"],"cat"],["Barking up the wrong ___",["tree","bag","horse"],"tree"]]);
+const S=["Last Saturday my friends and I had a party at Kate's house. We ","{pigged out|pigged out,chickened out,held our horses}"," on pizza and cake, and after that we danced for three hours. At midnight I was ","{dog tired|dog tired,crocodile tears,a little bird}",".\n\nThe party was a surprise for Kate's sister, Emma. Nobody told her. But then Kate's little brother ","{let the cat out of the bag|let the cat out of the bag,took the bull by the horns,pigged out}"," and said, \"Emma, there's a party for you!\" Emma asked, \"How do you know?\" He smiled: \"","{A little bird told me|A little bird told me,Hold your horses,Curiosity killed the cat}",".\"\n\nThen Tom wanted to sing karaoke, but he ","{chickened out|chickened out,pigged out,let the cat out of the bag}"," because everybody was watching. Kate said, \"Come on! ","{Take the bull by the horns|Take the bull by the horns,Pig out,Chicken out}","!\" And he sang. It was terrible, but funny.\n\nLater Emma's phone disappeared. She thought Tom took it, but she was ","{barking up the wrong tree|barking up the wrong tree,dog tired,holding her horses}",": the phone was under the sofa! Kate's brother cried, \"I'm so sorry I told the secret!\" but they were ","{crocodile tears|crocodile tears,dog tears,cat tears}",". He wasn't sorry at all."];
+const st=document.getElementById('st');const sels=[];
+S.forEach(p=>{const m=p.match(/^\{(.+?)\|(.+)\}$/);if(!m){p.split('\n').forEach((t,k)=>{if(k)st.appendChild(document.createElement('br'));st.append(t);});return;}const s=document.createElement('select');s.innerHTML='<option value="">…</option>'+sh(m[2].split(',')).map(o=>'<option>'+o+'</option>').join('');s.dataset.a=m[1];sels.push(s);st.appendChild(s);});
+document.getElementById('chk').onclick=()=>{let c=0;sels.forEach(s=>{const ok=s.value===s.dataset.a;s.className=ok?'ok':(s.value?'no':'');c+=ok;});document.getElementById('ss').textContent=c+' / '+sels.length;};
+const TF=[["Sofia found the puppy near the bus stop.","TRUE"],["The puppy was big and dry.","FALSE"],["Lina told Sofia's parents about the puppy.","FALSE"],["Max let the cat out of the bag.","TRUE"],["Sofia said that the puppy was Lina's.","FALSE"],["Sofia's mum is allergic to dogs.","NOT GIVEN"],["Dad said the puppy could stay.","TRUE"],["Max cried because he was really sad.","FALSE"],["The family ate pizza in the evening.","TRUE"],["Lucky is a black dog.","NOT GIVEN"]];
+const tf=document.getElementById('tf');let tc=0,td=0;
+TF.forEach(([q,a],i)=>{const d=document.createElement('div');d.className='tf';d.innerHTML='<span>'+(i+1)+'. '+q+'</span>';const o=document.createElement('div');o.className='opts';let first=true,done=false;
+ ["TRUE","FALSE","NOT GIVEN"].forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>{if(done)return;if(t===a){b.className='ok';done=true;td++;if(first)tc++;document.getElementById('ts').textContent=tc+' / 10 on the first try'+(td===10?' · finished!':'');}else{b.className='no';first=false;}};o.appendChild(b);});d.appendChild(o);tf.appendChild(d);});
+</script>
+</body>
+</html>
